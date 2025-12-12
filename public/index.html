@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <meta name="description" content="Generate branded social media images with custom text, logos, and aspect ratios for your brand.">
+  <title>Branded Social Image Generator</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-content">
+        <div class="logo-section">
+          <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="8" fill="currentColor" class="logo-bg"/>
+            <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="22" cy="20" r="4" fill="white"/>
+          </svg>
+          <div class="header-text">
+            <h1 class="app-title">Branded Social Image Generator</h1>
+            <p class="app-tagline">Create stunning branded images for social media</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <form id="imageForm" class="image-form" novalidate>
+        <div class="form-card">
+          <div class="form-section">
+            <h2 class="section-title">Client & Brand</h2>
+            
+            <div class="form-group">
+              <label for="clientSelect" class="form-label">
+                Select Client <span class="required">*</span>
+              </label>
+              <div class="select-wrapper">
+                <select id="clientSelect" name="client" class="form-select" required data-testid="select-client">
+                  <option value="">Choose a client...</option>
+                </select>
+                <svg class="select-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <p class="error-message" id="clientError"></p>
+              <div class="brand-preview" id="brandPreview"></div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2 class="section-title">Upload Image</h2>
+            
+            <div class="form-group">
+              <label class="form-label">
+                Photo <span class="required">*</span>
+              </label>
+              <div class="upload-zone" id="uploadZone" tabindex="0" role="button" aria-label="Upload image. Drag and drop or press Enter to browse" data-testid="upload-zone">
+                <input type="file" id="imageUpload" name="image" accept="image/png,image/jpeg,image/jpg,image/webp" class="file-input" required data-testid="input-image">
+                <div class="upload-content" id="uploadContent">
+                  <svg class="upload-icon" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <path d="M24 32V16M24 16L18 22M24 16L30 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8 32V36C8 38.2091 9.79086 40 12 40H36C38.2091 40 40 38.2091 40 36V32" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <p class="upload-text">Drag and drop or <span class="upload-link">browse</span></p>
+                  <p class="upload-hint">PNG, JPG, WEBP up to 10MB</p>
+                </div>
+                <div class="upload-preview" id="uploadPreview">
+                  <img id="previewImage" src="" alt="Preview">
+                  <button type="button" class="remove-image" id="removeImage" data-testid="button-remove-image">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                      <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <p class="error-message" id="imageError"></p>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2 class="section-title">Additional Reference Image</h2>
+            
+            <div class="form-group">
+              <label class="form-label">
+                Reference Image <span class="optional">(optional)</span>
+              </label>
+              <p class="form-hint">Add another image for style reference or composition ideas</p>
+              <div class="upload-zone upload-zone-secondary" id="uploadZone2" tabindex="0" role="button" aria-label="Upload optional reference image. Drag and drop or press Enter to browse" data-testid="upload-zone-optional">
+                <input type="file" id="imageUpload2" name="image2" accept="image/png,image/jpeg,image/jpg,image/webp" class="file-input" data-testid="input-image-optional">
+                <div class="upload-content" id="uploadContent2">
+                  <svg class="upload-icon" width="40" height="40" viewBox="0 0 48 48" fill="none">
+                    <path d="M24 32V16M24 16L18 22M24 16L30 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8 32V36C8 38.2091 9.79086 40 12 40H36C38.2091 40 40 38.2091 40 36V32" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <p class="upload-text">Drag and drop or <span class="upload-link">browse</span></p>
+                  <p class="upload-hint">PNG, JPG, WEBP up to 10MB</p>
+                </div>
+                <div class="upload-preview" id="uploadPreview2">
+                  <img id="previewImage2" src="" alt="Preview">
+                  <button type="button" class="remove-image" id="removeImage2" data-testid="button-remove-image-optional">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                      <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2 class="section-title">Text Content</h2>
+            
+            <div class="form-group">
+              <label for="headline" class="form-label">
+                Headline <span class="required">*</span>
+              </label>
+              <input type="text" id="headline" name="headline" class="form-input" placeholder="Enter your main headline" required maxlength="100" data-testid="input-headline">
+              <p class="error-message" id="headlineError"></p>
+              <p class="char-count"><span id="headlineCount">0</span>/100</p>
+            </div>
+
+            <div class="form-group">
+              <label for="subheadline" class="form-label">
+                Subheadline <span class="optional">(optional)</span>
+              </label>
+              <input type="text" id="subheadline" name="subheadline" class="form-input" placeholder="Enter a supporting subheadline" maxlength="150" data-testid="input-subheadline">
+              <p class="char-count"><span id="subheadlineCount">0</span>/150</p>
+            </div>
+
+            <div class="form-group">
+              <label for="designNotes" class="form-label">
+                Design Notes <span class="optional">(optional)</span>
+              </label>
+              <textarea id="designNotes" name="designNotes" class="form-textarea" rows="4" placeholder="Add any specific design instructions or notes..." maxlength="500" data-testid="input-design-notes"></textarea>
+              <p class="char-count"><span id="notesCount">0</span>/500</p>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2 class="section-title">Aspect Ratios</h2>
+            <p class="section-description">Select one or more aspect ratios for your images</p>
+            
+            <div class="ratio-grid" id="ratioGrid">
+              <label class="ratio-card" data-testid="checkbox-ratio-1x1">
+                <input type="checkbox" name="ratios" value="1:1" class="ratio-checkbox">
+                <div class="ratio-content">
+                  <div class="ratio-preview ratio-1x1"></div>
+                  <span class="ratio-label">1:1</span>
+                  <span class="ratio-desc">Square</span>
+                </div>
+                <div class="ratio-check">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.5 8L6.5 11L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </label>
+
+              <label class="ratio-card" data-testid="checkbox-ratio-4x5">
+                <input type="checkbox" name="ratios" value="4:5" class="ratio-checkbox">
+                <div class="ratio-content">
+                  <div class="ratio-preview ratio-4x5"></div>
+                  <span class="ratio-label">4:5</span>
+                  <span class="ratio-desc">Portrait</span>
+                </div>
+                <div class="ratio-check">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.5 8L6.5 11L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </label>
+
+              <label class="ratio-card" data-testid="checkbox-ratio-9x16">
+                <input type="checkbox" name="ratios" value="9:16" class="ratio-checkbox">
+                <div class="ratio-content">
+                  <div class="ratio-preview ratio-9x16"></div>
+                  <span class="ratio-label">9:16</span>
+                  <span class="ratio-desc">Story</span>
+                </div>
+                <div class="ratio-check">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.5 8L6.5 11L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </label>
+            </div>
+            <p class="error-message" id="ratioError"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-generate" id="generateBtn" disabled data-testid="button-generate">
+              <span class="btn-text">Generate Images</span>
+              <span class="btn-loading">
+                <svg class="spinner" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2" stroke-opacity="0.25"/>
+                  <path d="M10 2C5.58172 2 2 5.58172 2 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Generating...
+              </span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <section class="results-section" id="resultsSection">
+        <div class="results-header">
+          <h2 class="section-title">Generated Images</h2>
+          <p class="results-count" id="resultsCount"></p>
+        </div>
+
+        <div class="results-grid" id="resultsGrid">
+          <div class="empty-state" id="emptyState">
+            <svg class="empty-icon" width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <rect x="8" y="12" width="48" height="40" rx="4" stroke="currentColor" stroke-width="2"/>
+              <circle cx="20" cy="28" r="4" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 44L20 32L28 40L44 24L56 36" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="empty-text">No images generated yet</p>
+            <p class="empty-hint">Fill out the form above and click Generate</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loading-content">
+        <svg class="loading-spinner" width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="4" stroke-opacity="0.25"/>
+          <path d="M24 4C12.954 4 4 12.954 4 24" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <p class="loading-text">Generating images...</p>
+        <p class="loading-progress" id="loadingProgress">Preparing your branded images</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
